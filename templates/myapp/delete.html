@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+{% load widget_tweaks%}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+    <div class="container d-flex justify-content-center align-items-center vh-100">
+
+        <div class="card shadow-lg border-0" style="width: 40rem;">
+
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h2 class="mb-0">Do you want to delete?</h2>
+            </div>
+
+            <div class="card-body p-4">
+                <form action="" method="post">
+                    {% csrf_token %}
+
+                    <div class="row mb-3">
+                        <div class="col-5 fw-bold text-secondary">
+                            Product ID
+                        </div>
+                        <div class="col-7">
+                            {{ Products.Product_id }}
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="row mb-3">
+                        <div class="col-5 fw-bold text-secondary">
+                            Product Name
+                        </div>
+                        <div class="col-7">
+                            {{ Products.Product_name }}
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="row mb-3">
+                        <div class="col-5 fw-bold text-secondary">
+                            Product Cost
+                        </div>
+                        <div class="col-7 text-success fw-bold">
+                            ₹ {{ Products.Product_cost }}
+                        </div>
+                    </div>
+                    <button class="btn btn-danger px-4">Delete<i class="bi bi-trash-fill"></i></button>
+
+                    <a href="/" class="btn btn-dark px-4 float-end">
+                        ← Back
+                    </a>
+
+                </form>
+
+
+
+
+
+
+
+            </div>
+
+
+
+        </div>
+
+    </div>
+</body>
+
+</html>

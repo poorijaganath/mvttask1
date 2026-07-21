@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+{% load widget_tweaks %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <p class="h2">Product Form</p>
+                    </div>
+                    <div class="card-body">
+                        <form action="" method="post">
+                            {% csrf_token %}
+                            {% render_field form.Product_id class="form-control mt-3" placeholder="enter Product Id" %}
+                            {% render_field form.Product_name class="form-control mt-3" placeholder="enter Product Name" %}
+                            {% render_field form.Product_cost class="form-control mt-3" placeholder="enter Product Cost" %}
+
+                            <button class="btn btn-sm btn-success mt-5">Save</button>
+                        </form>
+                        <a href="{% url 'ProductList' %}" class="btn btn-sm btn-warning float-end">back</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
